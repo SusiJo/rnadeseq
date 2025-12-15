@@ -719,6 +719,7 @@ if (isProvided(params$path_relevel)) {
 
 # Run actual DESeq analysis
 cds <- DESeq(cds)
+save(cds, file = "differential_gene_expression/metadata/dds_after_DESeq.rda")
 
 # sizeFactors(cds) as indicator of library sequencing depth
 if (params$input_type %in% c("featurecounts", "smrnaseq")) {
